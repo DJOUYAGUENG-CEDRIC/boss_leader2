@@ -31,23 +31,13 @@ export default function ChatBubble({ sender, text, children }) {
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
       {isUser ? (
         <div
-          className="max-w-[80%] px-4 py-2.5 rounded-2xl text-sm shadow-sm text-white leading-relaxed"
-          style={{
-            background: 'linear-gradient(135deg, #6d28d9, #7c3aed)',
-            borderBottomRightRadius: '4px',
-          }}
+          className="message-bubble message-user"
         >
           {content}
         </div>
       ) : (
         <div
-          className="max-w-[80%] px-4 py-2.5 rounded-2xl text-sm shadow-sm leading-relaxed"
-          style={{
-            background: '#ffffff',
-            border: '1px solid #ddd6fe',
-            color: '#4c1d95',
-            borderBottomLeftRadius: '4px',
-          }}
+          className="message-bubble message-assistant"
         >
           {content}
         </div>

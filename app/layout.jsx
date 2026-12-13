@@ -1,10 +1,11 @@
 import './globals.css';
+import { ASSISTANT_NAME, GAME_NAME, PROMO_CODE, PROFILE_IMAGE } from '@/lib/config';
 
 export const metadata = {
-  title: 'Boss Team',
-  description: 'Assistant pronostics sportifs — Code promo 45DAF',
+  title: `${ASSISTANT_NAME} — ${GAME_NAME}`,
+  description: `Assistant ${GAME_NAME} de ${ASSISTANT_NAME} — Code promo ${PROMO_CODE}`,
   icons: {
-    icon: '/logo.png',
+    icon: PROFILE_IMAGE,
   },
 };
 

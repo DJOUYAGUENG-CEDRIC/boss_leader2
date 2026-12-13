@@ -78,7 +78,7 @@ export default function Dashboard() {
         className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 shadow-md"
         style={{ background: '#ffffff', borderBottom: '1px solid #ddd6fe' }}
       >
-        <p className="font-bold text-base" style={{ color: '#4c1d95' }}>Boss Team — Admin</p>
+        <p className="font-bold text-base" style={{ color: '#4c1d95' }}>LIONEL PCS☆ — Admin</p>
         <button
           type="button"
           onClick={logout}

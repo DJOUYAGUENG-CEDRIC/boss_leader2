@@ -22,6 +22,7 @@ export default function Page() {
     { role: 'assistant', content: WELCOME_MESSAGE },
   ]);
   const [isLoading, setIsLoading] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
   const bottomRef = useRef(null);
   const sessionIdRef = useRef(null);
 
@@ -34,6 +35,7 @@ export default function Page() {
   }, [messages, isLoading]);
 
   const handleSend = async (text) => {
+    if (isLoading) return;
     const currentHistory = history;
 
     setMessages((prev) => [
@@ -68,15 +70,22 @@ export default function Page() {
   };
 
   return (
-    <div
-      className="flex flex-col h-dvh max-w-md mx-auto overflow-hidden"
-      style={{ background: '#faf5ff' }}
-    >
-      <Header />
+    <div className={`chat-shell${darkMode ? ' theme-dark' : ''}`}>
+      <Header darkMode={darkMode} onToggleTheme={() => setDarkMode((value) => !value)} />
 
-      <main className="flex-1 overflow-y-auto min-h-0 px-3 py-4 space-y-3">
+      <main className="chat-messages">
         <ChatBubble sender="assistant" text={WELCOME_MESSAGE} />
-        <AudioMessage src={AUDIO_URL} />
+        {AUDIO_URL && <AudioMessage src={AUDIO_URL} />}
+
+        {messages.length === 0 && (
+          <div className="quick-questions" aria-label="Questions suggérées">
+            {['Comment avoir les failles et gagner au jeu Deux dés ?', "Comment s’inscrire ?"].map((question) => (
+              <button key={question} onClick={() => handleSend(question)} disabled={isLoading}>
+                {question}<span aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {messages.map((msg) => (
           <ChatBubble key={msg.id} sender={msg.sender} text={msg.text} />
@@ -95,14 +104,7 @@ export default function Page() {
         <div ref={bottomRef} />
       </main>
 
-      <div
-        className="shrink-0"
-        style={{
-          background: '#faf5ff',
-          borderTop: '1px solid #ddd6fe',
-          paddingBottom: 'env(safe-area-inset-bottom)',
-        }}
-      >
+      <div className="chat-composer">
         <PlatformsCard />
         <ChatInput onSend={handleSend} disabled={isLoading} />
       </div>

@@ -33,7 +33,7 @@ export default function AdminLogin() {
         style={{ background: '#ffffff', border: '1px solid #ddd6fe' }}
       >
         <div className="text-center mb-8">
-          <p className="text-xl font-bold tracking-wide" style={{ color: '#4c1d95' }}>Boss Team</p>
+          <p className="text-xl font-bold tracking-wide" style={{ color: '#4c1d95' }}>LIONEL PCS☆</p>
           <p className="text-sm mt-1 font-medium" style={{ color: '#d97706' }}>Panel Administrateur</p>
         </div>
 
